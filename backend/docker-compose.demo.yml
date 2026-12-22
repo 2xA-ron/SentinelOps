@@ -1,0 +1,30 @@
+# Local demo infrastructure: PostgreSQL + Redis, bound to 127.0.0.1 only.
+# The credentials below are throwaway, local-only values for the demo database.
+#
+#   docker compose -f backend/docker-compose.demo.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sentinelops-demo-postgres
+    environment:
+      POSTGRES_DB: sentinelops
+      POSTGRES_USER: sentinelops
+      POSTGRES_PASSWORD: sentinelops
+    ports:
+      - "127.0.0.1:${SENTINELOPS_PG_PORT:-5432}:5432"
+    volumes:
+      - sentinelops-demo-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinelops -d sentinelops"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: sentinelops-demo-redis
+    ports:
+      - "127.0.0.1:${SENTINELOPS_REDIS_PORT:-6379}:6379"
+
+volumes:
+  sentinelops-demo-pgdata:

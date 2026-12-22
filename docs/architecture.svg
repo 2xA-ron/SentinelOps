@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="t d" font-family="Inter, system-ui, sans-serif" font-size="13">
+  <title id="t">SentinelOps architecture</title>
+  <desc id="d">A React browser app talks to an ASP.NET Core API over REST and SignalR. The API stores data in PostgreSQL, optionally fans SignalR out through Redis, checks monitored HTTP endpoints from a background service, and dispatches alerts to ntfy, Slack or webhooks.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#94a3b8;stroke-width:1.5}
+      .api{fill:#f0f9ff;stroke:#0284c7;stroke-width:2}
+      .opt{fill:#fafafa;stroke:#94a3b8;stroke-width:1.5;stroke-dasharray:6 4}
+      .ttl{font-weight:700;font-size:14px;fill:#0f172a}
+      .sub{fill:#475569;font-size:12px}
+      .lbl{fill:#334155;font-size:11.5px;font-weight:600}
+      .ln{stroke:#475569;stroke-width:1.6;fill:none}
+      .dash{stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#f8fafc"/>
+
+  <rect class="box" x="30" y="190" width="170" height="110" rx="10"/>
+  <text class="ttl" x="115" y="222" text-anchor="middle">Browser</text>
+  <text class="sub" x="115" y="244" text-anchor="middle">React 19 · TanStack Start</text>
+  <text class="sub" x="115" y="262" text-anchor="middle">Router · Query · Tailwind</text>
+  <text class="sub" x="115" y="280" text-anchor="middle">SignalR client</text>
+
+  <rect class="api" x="290" y="60" width="390" height="400" rx="12"/>
+  <text class="ttl" x="485" y="88" text-anchor="middle">ASP.NET Core 8 API</text>
+  <rect class="box" x="315" y="105" width="340" height="52" rx="8"/>
+  <text class="ttl" x="485" y="127" text-anchor="middle">Minimal API endpoints</text>
+  <text class="sub" x="485" y="145" text-anchor="middle">monitors · incidents · dashboard · settings</text>
+  <rect class="box" x="315" y="170" width="340" height="52" rx="8"/>
+  <text class="ttl" x="485" y="192" text-anchor="middle">SignalR hub  /realtime</text>
+  <text class="sub" x="485" y="210" text-anchor="middle">check, incident and heartbeat events</text>
+  <rect class="box" x="315" y="235" width="340" height="52" rx="8"/>
+  <text class="ttl" x="485" y="257" text-anchor="middle">MonitorCheckService (BackgroundService)</text>
+  <text class="sub" x="485" y="275" text-anchor="middle">due checks → HttpChecker, 5 s tick</text>
+  <rect class="box" x="315" y="300" width="340" height="66" rx="8"/>
+  <text class="ttl" x="485" y="322" text-anchor="middle">CheckCoordinator</text>
+  <text class="sub" x="485" y="340" text-anchor="middle">3 consecutive failures → incident</text>
+  <text class="sub" x="485" y="356" text-anchor="middle">recovery → monitoring → auto-resolve</text>
+  <rect class="box" x="315" y="380" width="340" height="52" rx="8"/>
+  <text class="ttl" x="485" y="402" text-anchor="middle">AlertDispatcher</text>
+  <text class="sub" x="485" y="420" text-anchor="middle">ntfy · Slack · webhook</text>
+
+  <rect class="box" x="770" y="60" width="160" height="90" rx="10"/>
+  <text class="ttl" x="850" y="92" text-anchor="middle">PostgreSQL</text>
+  <text class="sub" x="850" y="112" text-anchor="middle">EF Core + Npgsql</text>
+  <text class="sub" x="850" y="130" text-anchor="middle">arrays · jsonb</text>
+
+  <rect class="opt" x="770" y="180" width="160" height="80" rx="10"/>
+  <text class="ttl" x="850" y="212" text-anchor="middle">Redis (optional)</text>
+  <text class="sub" x="850" y="232" text-anchor="middle">SignalR backplane</text>
+
+  <rect class="box" x="770" y="290" width="160" height="80" rx="10"/>
+  <text class="ttl" x="850" y="322" text-anchor="middle">Monitored endpoints</text>
+  <text class="sub" x="850" y="342" text-anchor="middle">HTTP / HTTPS</text>
+
+  <rect class="opt" x="770" y="400" width="160" height="80" rx="10"/>
+  <text class="ttl" x="850" y="432" text-anchor="middle">Alert channels</text>
+  <text class="sub" x="850" y="452" text-anchor="middle">off in DEMO_MODE</text>
+
+  <rect class="opt" x="30" y="380" width="200" height="80" rx="10"/>
+  <text class="ttl" x="130" y="410" text-anchor="middle">Remote agents (optional)</text>
+  <text class="sub" x="130" y="430" text-anchor="middle">poll /api/agents/checks/due</text>
+  <text class="sub" x="130" y="446" text-anchor="middle">shared-secret auth</text>
+
+  <path class="ln" marker-end="url(#a)" marker-start="url(#a)" d="M200 225 H290"/>
+  <text class="lbl" x="245" y="216" text-anchor="middle">REST</text>
+  <path class="ln dash" marker-end="url(#a)" marker-start="url(#a)" d="M200 265 H290"/>
+  <text class="lbl" x="245" y="283" text-anchor="middle">WebSocket</text>
+  <path class="ln" marker-end="url(#a)" marker-start="url(#a)" d="M680 105 C725 105 725 105 770 105"/>
+  <path class="ln dash" marker-end="url(#a)" marker-start="url(#a)" d="M680 196 H770"/>
+  <path class="ln" marker-end="url(#a)" d="M680 261 C725 261 725 330 770 330"/>
+  <path class="ln dash" marker-end="url(#a)" d="M680 406 H770"/>
+  <path class="ln dash" marker-end="url(#a)" marker-start="url(#a)" d="M230 420 H290"/>
+  <text class="sub" x="30" y="515">Solid = always on · dashed = optional, or suppressed in DEMO_MODE</text>
+</svg>
