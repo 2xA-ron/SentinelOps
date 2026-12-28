@@ -82,7 +82,7 @@ The backend tests cover the REST API, the SignalR hub, the incident lifecycle, a
 
 `DEMO_MODE` accepts `true`/`false` (also `1`/`0`, `yes`/`no`, `on`/`off`); any other value stops the API from starting rather than silently running in normal mode, and demo mode cannot be combined with remote-agent mode.
 
-The outbound restriction is enforced in the HTTP connection layer, not just by validating URLs, so redirects and hostname tricks cannot get around it. See [`DemoMode.cs`](backend/SentinelOps.Api/Services/DemoMode.cs) and its tests.
+The outbound restriction is enforced in the HTTP connection layer, not just by validating URLs: the hostname being dialled is matched exactly against the allowlist when each connection opens, and redirects are disabled. It is a hostname allowlist, not an IP-level firewall. It trusts `localhost` and any `DEMO_ALLOWED_HOSTS` entry without checking where they resolve, and it covers the API's monitor-check and alert HTTP clients only. Only add hosts you control to `DEMO_ALLOWED_HOSTS`. See [`DemoMode.cs`](backend/SentinelOps.Api/Services/DemoMode.cs) and its tests.
 
 Other configuration (all optional): `CONNECTION_STRING`, `REDIS_CONNECTION`, `FRONTEND_ORIGINS` (extra CORS origins), `ORIGIN_SECRET` (require an `X-Origin-Secret` header), `AGENT_SHARED_SECRET` and `ORCHESTRATOR_URL` (remote agents and `/internal/tick`), `NTFY_TOKEN`, `BACKGROUND_CHECKS`. Frontend: `VITE_API_BASE_URL` (see `.env.example`).
 
